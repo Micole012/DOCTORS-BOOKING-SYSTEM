@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MediBook — Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ss.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo"><i class="fas fa-stethoscope"></i><span>MediBook</span></div>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/doctors">Doctors</a>
+                    <a href="/features">Features</a>
+                    <a href="/about">About</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                                <div class="auth-buttons">
+                                        {% if session.get('user_id') %}
+                                            <a href="{{ url_for('logout') }}"><button class="btn btn-outline">Logout</button></a>
+                                        {% else %}
+                                            <a href="{{ url_for('login') }}"><button class="btn btn-outline">Login</button></a>
+                                            <a href="{{ url_for('signup') }}"><button class="btn btn-primary">Sign Up</button></a>
+                                        {% endif %}
+                                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Book Your Doctor's Appointment Online</h1>
+            <p>Find the right specialist, check availability, and book instantly with our easy-to-use platform.</p>
+            <div class="search-box">
+                <input type="text" id="doctor-search" placeholder="Search by doctor name or specialty...">
+                <button id="search-button">Search</button>
+            </div>
+            <div id="search-results" class="search-results">
+                <!-- Search results will appear here -->
+            </div>
+        </div>
+    </section>
+    
+    <style>
+        .search-results {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .doctor-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .doctor-item:last-child {
+            border-bottom: none;
+        }
+        
+        .doctor-info h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        
+        .doctor-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .doctor-rating {
+            color: #f8b400;
+            font-weight: bold;
+        }
+        
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="copyright">
+                <p>&copy; 2025 MediBook. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/ss.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/doctor-search.js') }}"></script>
+</body>
+</html>

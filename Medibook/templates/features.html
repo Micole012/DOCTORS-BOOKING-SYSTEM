@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MediBook — Features</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ss.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo"><i class="fas fa-stethoscope"></i><span>MediBook</span></div>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/doctors">Doctors</a>
+                    <a href="/features">Features</a>
+                    <a href="/about">About</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                                <div class="auth-buttons">
+                                        {% if session.get('user_id') %}
+                                            <a href="{{ url_for('logout') }}"><button class="btn btn-outline">Logout</button></a>
+                                        {% else %}
+                                            <a href="{{ url_for('login') }}"><button class="btn btn-outline">Login</button></a>
+                                            <a href="{{ url_for('signup') }}"><button class="btn btn-primary">Sign Up</button></a>
+                                        {% endif %}
+                                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Our platform is designed to make healthcare accessible for everyone</p>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="doctor-search" placeholder="Search by doctor name or specialty...">
+                <button id="search-button">Search</button>
+            </div>
+            <div id="search-results" class="search-results">
+                <!-- Search results will appear here -->
+            </div>
+
+            <div class="feature-tabs">
+                <button class="tab-btn active" data-tab="patients">For Patients</button>
+                <button class="tab-btn" data-tab="doctors">For Doctors</button>
+                <button class="tab-btn" data-tab="admin">For Admin</button>
+            </div>
+
+            <div class="tab-content active" id="patients-tab">
+                <div class="feature-grid">
+                    <a class="feature-card" href="/signup"><div class="feature-icon"><i class="fas fa-user-plus"></i></div><h3>Easy Sign-Up</h3><p>Create your account quickly.</p></a>
+                    <a class="feature-card" href="/doctors"><div class="feature-icon"><i class="fas fa-search"></i></div><h3>Find a Doctor</h3><p>Search by specialty or name.</p></a>
+                    <a class="feature-card" href="/appointments"><div class="feature-icon"><i class="fas fa-calendar-check"></i></div><h3>Book & Manage</h3><p>Choose time slots and manage bookings.</p></a>
+                </div>
+            </div>
+
+            <div class="tab-content" id="doctors-tab">
+                <div class="feature-grid">
+                    <a class="feature-card" href="/doctor-dashboard"><div class="feature-icon"><i class="fas fa-id-card"></i></div><h3>Manage Profile</h3><p>Set schedule and fees.</p></a>
+                    <a class="feature-card" href="/doctor-dashboard"><div class="feature-icon"><i class="fas fa-calendar-alt"></i></div><h3>View Appointments</h3><p>See your daily calendar.</p></a>
+                </div>
+            </div>
+
+            <div class="tab-content" id="admin-tab">
+                <div class="feature-grid">
+                    <a class="feature-card" href="/admin"><div class="feature-icon"><i class="fas fa-users-cog"></i></div><h3>Manage Users</h3><p>Admin tools to manage users.</p></a>
+                    <a class="feature-card" href="/admin"><div class="feature-icon"><i class="fas fa-chart-pie"></i></div><h3>Platform Analytics</h3><p>Insights and reports.</p></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container"><div class="copyright"><p>&copy; 2025 MediBook. All rights reserved.</p></div></div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/ss.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/doctor-search.js') }}"></script>
+    
+    <style>
+        .search-box {
+            margin: 20px auto;
+            max-width: 600px;
+            display: flex;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            padding: 12px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .search-results {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 0 auto 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .doctor-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .doctor-item:last-child {
+            border-bottom: none;
+        }
+        
+        .doctor-info h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        
+        .doctor-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .doctor-rating {
+            color: #f8b400;
+            font-weight: bold;
+        }
+        
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .feature-card { text-decoration: none; color: inherit; }
+    </style>
+</body>
+</html>

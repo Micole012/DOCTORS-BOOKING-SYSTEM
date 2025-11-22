@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MediBook — Appointments</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ss.css') }}">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo"><i class="fas fa-stethoscope"></i><span>MediBook</span></div>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/doctors">Doctors</a>
+          <a href="/features">Features</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="auth-buttons">
+          {% if session.get('user_id') %}
+            <a href="{{ url_for('logout') }}"><button class="btn btn-outline">Logout</button></a>
+          {% else %}
+            <a href="{{ url_for('login') }}"><button class="btn btn-outline">Login</button></a>
+            <a href="{{ url_for('signup') }}"><button class="btn btn-primary">Sign Up</button></a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container">
+    <h2>Book & Manage Appointments</h2>
+
+    {% if confirmed %}
+      <div class="alert success">
+        Appointment confirmed for {{ patient_name or 'Guest' }} with
+        <strong>{{ doctor.name if doctor else 'Selected Doctor' }}</strong>
+        on {{ date }} at {{ time }}.
+      </div>
+    {% endif %}
+
+    <div class="card">
+      {% if doctor %}
+        <p>Booking for: <strong>{{ doctor.name }}</strong> — {{ doctor.specialty }} (⭐ {{ doctor.rating }})</p>
+      {% else %}
+        <p>No doctor selected. Please choose one from <a href="/doctors">Doctors</a>.</p>
+      {% endif %}
+      <form method="post" action="/appointments">
+        <input type="hidden" name="doctor_id" value="{{ doctor.id if doctor else '' }}" />
+        <div class="form-row">
+          <label>Patient Name</label>
+          <input type="text" name="patient_name" placeholder="Your name" required />
+        </div>
+        <div class="form-row">
+          <label>Date</label>
+          <input type="date" name="date" required />
+        </div>
+        <div class="form-row">
+          <label>Time</label>
+          <input type="time" name="time" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Confirm Appointment</button>
+      </form>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container"><div class="copyright"><p>&copy; 2025 MediBook. All rights reserved.</p></div></div>
+  </footer>
+
+  <style>
+    .container { max-width: 960px; margin: 0 auto; }
+    .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .form-row { display: flex; flex-direction: column; margin-bottom: 12px; }
+    .form-row label { font-weight: 600; margin-bottom: 6px; }
+    .form-row input { padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+    .alert.success { background: #e8f7ee; border: 1px solid #b9e2c7; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+  </style>
+</body>
+</html>

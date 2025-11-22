@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MediBook — Doctors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ss.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo"><i class="fas fa-stethoscope"></i><span>MediBook</span></div>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/doctors">Doctors</a>
+                    <a href="/features">Features</a>
+                    <a href="/about">About</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                                <div class="auth-buttons">
+                                        {% if session.get('user_id') %}
+                                            <a href="{{ url_for('logout') }}"><button class="btn btn-outline">Logout</button></a>
+                                        {% else %}
+                                            <a href="{{ url_for('login') }}"><button class="btn btn-outline">Login</button></a>
+                                            <a href="{{ url_for('signup') }}"><button class="btn btn-primary">Sign Up</button></a>
+                                        {% endif %}
+                                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="doctors" id="doctors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Top Specialists</h2>
+                <p>Book an appointment with our verified and experienced healthcare professionals</p>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="doctor-search" placeholder="Search by doctor name or specialty...">
+                <button id="search-button">Search</button>
+            </div>
+            <div id="search-results" class="search-results">
+                <!-- Search results will appear here -->
+            </div>
+            
+            <div class="doctor-grid">
+                {% for doctor in doctors %}
+                <div class="doctor-card">
+                    <div class="doctor-img">
+                        {% if doctor.id == 1 %}
+                          <img class="doctor-header-photo" src="{{ url_for('static', filename='images/jane.jpg') }}" alt="{{ doctor.name }}">
+                        {% elif doctor.id == 2 %}
+                          <img class="doctor-header-photo" src="{{ url_for('static', filename='images/loicel.jpg') }}" alt="{{ doctor.name }}">
+                        {% elif doctor.id == 3 %}
+                          <img class="doctor-header-photo" src="{{ url_for('static', filename='images/anne.jpg') }}" alt="{{ doctor.name }}">
+                        {% else %}
+                          <img class="doctor-header-photo" src="{{ url_for('static', filename='images/jane.jpg') }}" alt="{{ doctor.name }}">
+                        {% endif %}
+                    </div>
+                    <div class="doctor-info">
+                        <div class="doctor-header">
+                            <h3>{{ doctor.name }}</h3>
+                        </div>
+                        <div class="doctor-specialty">{{ doctor.specialty }}</div>
+                        <div class="doctor-rating"><i class="fas fa-star"></i><span>{{ '%.1f'|format(doctor.rating) }}</span></div>
+                        <div class="doctor-availability"><span><i class="far fa-clock"></i> Mon-Fri 9am-5pm</span></div>
+                                                <div class="card-actions">
+                                                    <a class="btn btn-primary btn-small" href="/appointments?doctor_id={{ doctor.id }}">Book Appointment</a>
+                                                    <a class="btn btn-outline btn-small" href="{{ url_for('doctor_schedule', doctor_id=doctor.id) }}">View Schedule</a>
+                                                </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="copyright"><p>&copy; 2025 MediBook. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <style>
+        .search-box {
+            margin: 20px auto;
+            max-width: 600px;
+            display: flex;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            padding: 12px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .search-results {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 0 auto 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .doctor-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .doctor-item:last-child {
+            border-bottom: none;
+        }
+        
+        .doctor-info h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        
+        .doctor-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .doctor-rating {
+            color: #f8b400;
+            font-weight: bold;
+        }
+        
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        /* Doctor photo styling */
+        .doctor-photo {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        /* Photo inside green header */
+        .doctor-header-photo {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.85);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+    </style>
+
+    <script src="{{ url_for('static', filename='js/ss.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/doctor-search.js') }}"></script>
+</body>
+</html>

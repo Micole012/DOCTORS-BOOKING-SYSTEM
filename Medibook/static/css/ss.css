@@ -1,0 +1,515 @@
+/* ...extracted CSS from ss.html... */
+:root {
+    --primary: #2c7fb8;
+    --secondary: #7fcdbb;
+    --accent: #edf8b1;
+    --dark: #253237;
+    --light: #f8f9fa;
+    --danger: #e74c3c;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --gray: #95a5a6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header & Navigation */
+header {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo i {
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Small button variant used for compact actions */
+.btn-small {
+    padding: 6px 14px;
+    font-size: 0.95rem;
+    border-radius: 4px;
+}
+
+/* small outline variant color and hover */
+.btn-outline.btn-small {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: transparent;
+}
+.btn-outline.btn-small:hover {
+    background: rgba(44,127,184,0.06);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.search-box {
+    background: white;
+    border-radius: 50px;
+    padding: 10px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.search-box button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Features Section */
+.features {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    color: var(--gray);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.feature-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.tab-btn.active {
+    color: var(--primary);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--primary);
+    font-size: 1.5rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* Doctors Section */
+.doctors {
+    padding: 80px 0;
+    background-color: #f0f4f8;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.doctor-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+}
+
+.doctor-img {
+    height: 200px;
+    background-color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 4rem;
+}
+
+.doctor-info {
+    padding: 20px;
+}
+
+/* Header inside doctor card: name + inline book button */
+.doctor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.doctor-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+.book-inline {
+    padding: 6px 10px; /* ensure compact */
+    font-size: 0.9rem;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+.card-actions { margin-top: 12px; }
+
+/* Make action buttons consistent and same size */
+.card-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+.card-actions a {
+    width: 48%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+@media (max-width: 520px) {
+    .card-actions { flex-direction: column; }
+    .card-actions a { width: 100% !important; }
+}
+
+/* Ensure inline book button doesn't break layout on narrow screens */
+@media (max-width: 520px) {
+    .doctor-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .card-actions a { width: 100% !important; display:block; }
+}
+
+.doctor-info h3 {
+    margin-bottom: 5px;
+}
+
+.doctor-specialty {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.doctor-rating {
+    color: var(--warning);
+    margin-bottom: 15px;
+}
+
+.doctor-availability {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+/* Table styles for schedules and lists */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* use fixed layout so column widths apply */
+    margin-top: 16px;
+}
+.table thead th {
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 700;
+    color: var(--dark);
+}
+.table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* Explicit column widths — # small, Patient wide, Date wide, Time wide */
+.table th:nth-child(1), .table td:nth-child(1) { width: 40px; }
+.table th:nth-child(2), .table td:nth-child(2) { width: 2in; }
+.table th:nth-child(3), .table td:nth-child(3) { width: 2in; }
+.table th:nth-child(4), .table td:nth-child(4) { width: 2in; }
+
+/* Admin users table: ensure comfortable spacing (at least ~1in per input) */
+.admin-section .table th:nth-child(1), .admin-section .table td:nth-child(1) { width: 0.6in; }
+.admin-section .table th:nth-child(2), .admin-section .table td:nth-child(2) { width: 1.5in; }
+.admin-section .table th:nth-child(3), .admin-section .table td:nth-child(3) { width: 2.5in; }
+.admin-section .table th:nth-child(4), .admin-section .table td:nth-child(4) { width: 1in; }
+
+/* Make the inline edit forms inside the Actions column spaced and readable */
+.admin-section .table td form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+.admin-section .table td form input,
+.admin-section .table td form select {
+    min-width: 1in; /* ensure each input is at least ~1 inch */
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+.admin-section .table td form .btn {
+    padding: 6px 10px;
+}
+
+@media (max-width: 768px) {
+    .admin-section .table { table-layout: auto; }
+    .admin-section .table td form { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 768px) {
+    .table { table-layout: auto; }
+    .table th:nth-child(2), .table td:nth-child(2),
+    .table th:nth-child(3), .table td:nth-child(3),
+    .table th:nth-child(4), .table td:nth-child(4) { width: auto; }
+}
+
+/* Actions container used to align buttons (e.g., Back to Doctors) */
+.actions {
+    display: flex;
+    justify-content: flex-end; /* move to the right */
+    margin-top: 24px;
+}
+
+/* Ensure action buttons stay right-aligned on small screens, but stack if necessary */
+@media (max-width: 480px) {
+    .actions { justify-content: center; }
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-column h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #bdc3c7;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        gap: 15px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .feature-tabs {
+        flex-wrap: wrap;
+    }
+}

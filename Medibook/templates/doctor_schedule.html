@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MediBook — {{ doctor.name }} Schedule</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ss.css') }}">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo"><i class="fas fa-stethoscope"></i><span>MediBook</span></div>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          {% if session.get('user_id') %}
+            <a href="/doctors">Doctors</a>
+            <a href="/features">Features</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+          {% endif %}
+        </div>
+        <div class="auth-buttons">
+          {% if session.get('user_id') %}
+            <a href="{{ url_for('logout') }}"><button class="btn btn-outline">Logout</button></a>
+          {% else %}
+            <a href="{{ url_for('login') }}"><button class="btn btn-outline">Login</button></a>
+            <a href="{{ url_for('signup') }}"><button class="btn btn-primary">Sign Up</button></a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container">
+    <h2>Schedule for {{ doctor.name }}</h2>
+    <p>Specialty: {{ doctor.specialty }} — Rating: {{ '%.1f'|format(doctor.rating) }}</p>
+
+    {% if appointments %}
+      <table class="table">
+        <thead>
+          <tr><th>#</th><th>Patient</th><th>Date</th><th>Time</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for a in appointments %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ a.patient_name }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>
+              {% if a.status == 'done' %}
+                <span style="color:var(--gray); font-weight:700;">Done</span>
+              {% else %}
+                <span style="color:var(--primary); font-weight:700;">Upcoming</span>
+                {% if session.get('role') == 'admin' and a.can_mark_done %}
+                  <form action="{{ url_for('mark_appointment_done', appointment_id=a.id) }}" method="post" style="display:inline;margin-left:10px;">
+                    <button class="btn btn-outline btn-small" type="submit">Mark Done</button>
+                  </form>
+                {% endif %}
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="card">No appointments scheduled.</div>
+    {% endif %}
+
+    <div class="actions">
+      <a class="btn btn-outline btn-small" href="/doctors">Back to Doctors</a>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container"><div class="copyright"><p>&copy; 2025 MediBook. All rights reserved.</p></div></div>
+  </footer>
+</body>
+</html>

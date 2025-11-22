@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MediBook — Contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ss.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo"><i class="fas fa-stethoscope"></i><span>MediBook</span></div>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/doctors">Doctors</a>
+                    <a href="/features">Features</a>
+                    <a href="/about">About</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                                <div class="auth-buttons">
+                                        {% if session.get('user_id') %}
+                                            <a href="{{ url_for('logout') }}"><button class="btn btn-outline">Logout</button></a>
+                                        {% else %}
+                                            <a href="{{ url_for('login') }}"><button class="btn btn-outline">Login</button></a>
+                                            <a href="{{ url_for('signup') }}"><button class="btn btn-primary">Sign Up</button></a>
+                                        {% endif %}
+                                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="container" style="padding:80px 0;">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Have questions? Reach out to our support team.</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="doctor-search" placeholder="Search by doctor name or specialty...">
+            <button id="search-button">Search</button>
+        </div>
+        <div id="search-results" class="search-results">
+            <!-- Search results will appear here -->
+        </div>
+
+        <div style="max-width:700px;margin:20px auto;">
+            <ul class="footer-links">
+                <li><i class="fas fa-map-marker-alt"></i> Cebu City, Cebu</li>
+                <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                <li><i class="fas fa-envelope"></i> info@medibook.com</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container"><div class="copyright"><p>&copy; 2025 MediBook. All rights reserved.</p></div></div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/ss.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/doctor-search.js') }}"></script>
+    
+    <style>
+        .search-box {
+            margin: 20px auto;
+            max-width: 600px;
+            display: flex;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            padding: 12px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .search-results {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 0 auto 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .doctor-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .doctor-item:last-child {
+            border-bottom: none;
+        }
+        
+        .doctor-info h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        
+        .doctor-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .doctor-rating {
+            color: #f8b400;
+            font-weight: bold;
+        }
+        
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</body>
+</html>
